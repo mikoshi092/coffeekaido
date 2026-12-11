@@ -1335,5 +1335,18 @@
   }
 </script>
 
+
+<script>
+fetch('/api/counter').then(function(r){return r.json();}).then(function(d){
+  if(!d || typeof d.count !== 'number') return;
+  var s = String(d.count).padStart(6,'0');
+  if (s.length > 6) s = s.slice(-6);
+  var row = document.querySelector('.counter-row');
+  if(!row) return;
+  row.setAttribute('aria-label', s);
+  var digits = row.querySelectorAll('.counter-digit');
+  for (var i = 0; i < digits.length && i < s.length; i++) digits[i].textContent = s[i];
+}).catch(function(){});
+</script>
 </body>
 </html>
